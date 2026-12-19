@@ -1,4 +1,4 @@
-"""Evaluate RGB, geometry and late fusion on the official MVTec 3D-AD test split.
+"""Evaluate RGB, geometry, late fusion and early fusion on the official test split.
 
 Uses normal validation images for all calibration. Saves float TIFF anomaly maps
 in MVTec's official evaluator layout. This script does not train the RGB model.
@@ -15,6 +15,7 @@ from industrial_monitoring.geometry_model import fit_xyz_reference, predict_xyz
 from industrial_monitoring.rgb import PatchCorePredictor
 from industrial_monitoring.fusion import late_fusion
 from industrial_monitoring.evaluation import classification_metrics
+from industrial_monitoring.early_anomaly import NormalEarlyFusion
 
 
 def resize_map(values: np.ndarray, shape: tuple[int,int]) -> np.ndarray:
@@ -32,39 +33,45 @@ def run(root: Path, category: str, checkpoint: Path, config: Path, output: Path,
     if not train or not validation or not test: raise ValueError('official train, validation and test splits required')
     rgb=PatchCorePredictor(checkpoint,json.loads(config.read_text()),device)
     geometry=fit_xyz_reference([row.xyz_path for row in train],category,max_samples=reference_count)
+    early=NormalEarlyFusion().fit([(row.rgb_path,row.xyz_path) for row in train])
     output.mkdir(parents=True,exist_ok=True)
     geometry.save(output/'geometry_reference.npz')
     cache=[]
     for row in validation+test:
         rgb_score,rgb_map=rgb(row.rgb_path)
         depth_score,depth_map=predict_xyz(geometry,row.xyz_path)
+        early_score,early_map=early.predict(row.rgb_path,row.xyz_path)
         rgb_map=resize_map(rgb_map,depth_map.shape)
-        cache.append((row,float(rgb_score),float(depth_score),rgb_map,depth_map))
+        early_map=resize_map(early_map,depth_map.shape)
+        cache.append((row,float(rgb_score),float(depth_score),float(early_score),rgb_map,depth_map,early_map))
     normals=[entry for entry in cache if entry[0].split=='validation']
     image_scales=(float(np.quantile([entry[1] for entry in normals],.99)),
-                  float(np.quantile([entry[2] for entry in normals],.99)))
-    map_scales=(float(np.quantile(np.concatenate([entry[3].ravel() for entry in normals]),.99)),
-                float(np.quantile(np.concatenate([entry[4].ravel() for entry in normals]),.99)))
+                  float(np.quantile([entry[2] for entry in normals],.99)),
+                  float(np.quantile([entry[3] for entry in normals],.99)))
+    map_scales=(float(np.quantile(np.concatenate([entry[4].ravel() for entry in normals]),.99)),
+                float(np.quantile(np.concatenate([entry[5].ravel() for entry in normals]),.99)),
+                float(np.quantile(np.concatenate([entry[6].ravel() for entry in normals]),.99)))
     if any(not np.isfinite(scale) or scale<0 for scale in image_scales+map_scales):
         raise ValueError('invalid validation calibration scale')
     image_scales=tuple(max(scale,1e-8) for scale in image_scales)
     map_scales=tuple(max(scale,1e-8) for scale in map_scales)
     records=[]
-    for row,rgb_score,depth_score,rgb_map,depth_map in cache:
-        fused_score=late_fusion(rgb_score,depth_score,*image_scales)
+    for row,rgb_score,depth_score,early_score,rgb_map,depth_map,early_map in cache:
+        fused_score=late_fusion(rgb_score,depth_score,*image_scales[:2])
         fused_map=.5*rgb_map/map_scales[0]+.5*depth_map/map_scales[1]
         records.append({'split':row.split,'defect_type':row.defect_type,'sample_id':row.sample_id,
                         'label':int(row.defect_type!='good'),'rgb':rgb_score/image_scales[0],
-                        'depth':depth_score/image_scales[1],'late_fusion':fused_score})
+                        'depth':depth_score/image_scales[1],'late_fusion':fused_score,
+                        'early_fusion':early_score/image_scales[2]})
         if row.split=='test':
-            for method,values in [('rgb',rgb_map),('depth',depth_map),('late_fusion',fused_map)]:
+            for method,values in [('rgb',rgb_map),('depth',depth_map),('late_fusion',fused_map),('early_fusion',early_map)]:
                 target=output/'anomaly_maps'/method/category/'test'/row.defect_type/f'{row.sample_id}.tiff'
                 target.parent.mkdir(parents=True,exist_ok=True)
                 tifffile.imwrite(target,np.asarray(values,dtype=np.float32))
     validation_rows=[record for record in records if record['split']=='validation']
     test_rows=[record for record in records if record['split']=='test']
     metrics={}
-    for method in ('rgb','depth','late_fusion'):
+    for method in ('rgb','depth','late_fusion','early_fusion'):
         threshold=float(np.quantile([record[method] for record in validation_rows],.99))
         if threshold == 0: threshold=float(np.nextafter(0,1))
         metrics[method]=classification_metrics([record['label'] for record in test_rows],
