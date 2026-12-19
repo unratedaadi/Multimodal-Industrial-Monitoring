@@ -11,9 +11,11 @@ from .mvtec3d import xyz_to_depth
 def paired_features(rgb_path: Path, xyz_path: Path, grid_size: int = 64) -> tuple[np.ndarray, np.ndarray]:
     """Aligned RGB, Z and Z-gradient features on a coarse grid."""
     with Image.open(rgb_path) as source:
-        rgb = np.asarray(ImageOps.exif_transpose(source).convert('RGB').resize((grid_size,grid_size)),dtype=np.float32)/255
+        full_rgb = ImageOps.exif_transpose(source).convert('RGB')
+        source_shape = (full_rgb.height, full_rgb.width)
+        rgb = np.asarray(full_rgb.resize((grid_size,grid_size)),dtype=np.float32)/255
     z = xyz_to_depth(xyz_path)
-    if z.shape[:2] != (Image.open(rgb_path).height, Image.open(rgb_path).width):
+    if z.shape[:2] != source_shape:
         raise ValueError('RGB and XYZ dimensions differ')
     valid = np.isfinite(z)
     filled = np.nan_to_num(z,nan=0.0)

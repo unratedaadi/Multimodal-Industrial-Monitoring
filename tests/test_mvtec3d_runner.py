@@ -27,6 +27,8 @@ def test_official_split_runner_with_software_fixture(tmp_path, monkeypatch):
             return score,np.full((4,4),score,dtype=np.float32)
     monkeypatch.setattr(evaluate_mvtec3d,'PatchCorePredictor',FakeRGB)
     config=tmp_path/'config.json';config.write_text('{}')
-    report=evaluate_mvtec3d.run(root,category,tmp_path/'unused.pt',config,tmp_path/'output',reference_count=2)
+    checkpoint=tmp_path/'unused.pt';checkpoint.write_bytes(b'software fixture')
+    report=evaluate_mvtec3d.run(root,category,checkpoint,config,tmp_path/'output',reference_count=2)
     assert report['metrics']['rgb']['auroc']==1.0
+    assert len(report['checkpoint_sha256'])==64
     assert (tmp_path/'output/anomaly_maps/depth/part/test/dent/f.tiff').is_file()

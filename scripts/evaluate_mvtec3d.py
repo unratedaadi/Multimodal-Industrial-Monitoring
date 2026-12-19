@@ -5,6 +5,7 @@ in MVTec's official evaluator layout. This script does not train the RGB model.
 """
 from __future__ import annotations
 import argparse
+import hashlib
 import json
 from pathlib import Path
 import numpy as np
@@ -22,6 +23,14 @@ def resize_map(values: np.ndarray, shape: tuple[int,int]) -> np.ndarray:
     if values.shape == shape: return values.astype(np.float32)
     image = Image.fromarray(np.asarray(values,dtype=np.float32), mode='F')
     return np.asarray(image.resize((shape[1],shape[0]),Image.Resampling.BILINEAR),dtype=np.float32)
+
+
+def file_sha256(path: Path) -> str:
+    digest = hashlib.sha256()
+    with path.open('rb') as stream:
+        for block in iter(lambda: stream.read(1024 * 1024), b''):
+            digest.update(block)
+    return digest.hexdigest()
 
 
 def run(root: Path, category: str, checkpoint: Path, config: Path, output: Path,
@@ -77,6 +86,8 @@ def run(root: Path, category: str, checkpoint: Path, config: Path, output: Path,
         metrics[method]=classification_metrics([record['label'] for record in test_rows],
                                                [record[method] for record in test_rows],threshold)
     report={'dataset':'MVTec 3D-AD','category':category,'split':'official train/validation/test',
+            'sample_counts':{'train':len(train),'validation':len(validation),'test':len(test)},
+            'checkpoint_sha256':file_sha256(checkpoint),'config_sha256':file_sha256(config),
             'reference_train_samples':min(reference_count,len(train)),'calibration_image_scales':image_scales,
             'calibration_map_scales':map_scales,'metrics':metrics,
             'note':'Image metrics only; run MVTec official evaluator on saved anomaly_maps for localization.'}
