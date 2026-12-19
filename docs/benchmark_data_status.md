@@ -11,3 +11,7 @@ A separate local project under `~/Documents/iit delhi projects/Project 1- PatchC
 The full dataset is roughly 13 GB uncompressed in published descriptions, while this Mac recently had about 11 GB free. Download one category if offered, or prepare external storage before taking the full archive. Once extracted, run `uv run --locked python scripts/validate_mvtec3d.py /path/to/mvtec_3d_anomaly_detection bagel` (substitute an actual category). The validator checks RGB/XYZ pairs, dimensions, and defect masks; it retains the official split labels. It does not fabricate factory batch IDs or timestamps.
 
 No paired MVTec 3D-AD dataset is currently present locally. The existing KolektorSDD RGB-only images cannot be treated as RGB/3D pairs.
+
+## Evaluation functions prepared
+
+The repository implements pixel AUROC, AUPRO (per connected defect region, normalized to false-positive rate 0.3 by default), and a deterministic missing-modality score fallback. These functions have software fixtures but have not been applied to MVTec 3D-AD data. Once data is obtained, preserve official train/test partitions and keep threshold calibration on validation images only.
