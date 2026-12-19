@@ -45,15 +45,14 @@ def run(root: Path, category: str, checkpoint: Path, config: Path, output: Path,
     early=NormalEarlyFusion().fit([(row.rgb_path,row.xyz_path) for row in train])
     output.mkdir(parents=True,exist_ok=True)
     geometry.save(output/'geometry_reference.npz')
-    cache=[]
-    for row in validation+test:
+    def predict_row(row):
         rgb_score,rgb_map=rgb(row.rgb_path)
         depth_score,depth_map=predict_xyz(geometry,row.xyz_path)
         early_score,early_map=early.predict(row.rgb_path,row.xyz_path)
         rgb_map=resize_map(rgb_map,depth_map.shape)
         early_map=resize_map(early_map,depth_map.shape)
-        cache.append((row,float(rgb_score),float(depth_score),float(early_score),rgb_map,depth_map,early_map))
-    normals=[entry for entry in cache if entry[0].split=='validation']
+        return row,float(rgb_score),float(depth_score),float(early_score),rgb_map,depth_map,early_map
+    normals=[predict_row(row) for row in validation]
     image_scales=(float(np.quantile([entry[1] for entry in normals],.99)),
                   float(np.quantile([entry[2] for entry in normals],.99)),
                   float(np.quantile([entry[3] for entry in normals],.99)))
@@ -64,8 +63,13 @@ def run(root: Path, category: str, checkpoint: Path, config: Path, output: Path,
         raise ValueError('invalid validation calibration scale')
     image_scales=tuple(max(scale,1e-8) for scale in image_scales)
     map_scales=tuple(max(scale,1e-8) for scale in map_scales)
+    def predictions():
+        yield from normals
+        normals.clear()
+        for row in test:
+            yield predict_row(row)
     records=[]
-    for row,rgb_score,depth_score,early_score,rgb_map,depth_map,early_map in cache:
+    for row,rgb_score,depth_score,early_score,rgb_map,depth_map,early_map in predictions():
         fused_score=late_fusion(rgb_score,depth_score,*image_scales[:2])
         fused_map=.5*rgb_map/map_scales[0]+.5*depth_map/map_scales[1]
         records.append({'split':row.split,'defect_type':row.defect_type,'sample_id':row.sample_id,
