@@ -46,3 +46,7 @@ Depth inputs must be spatially registered, in a shared coordinate frame and unit
 ## Public paired benchmark
 
 The project can validate an extracted MVTec 3D-AD category with `scripts/validate_mvtec3d.py`. See [benchmark data status](docs/benchmark_data_status.md) for acquisition, license, storage and checkpoint-version details. The dataset itself is not included in Git.
+
+## Existing RGB benchmark audit
+
+The separate local PatchCore/EfficientAD project has saved KolektorSDD reports and checkpoints. This repository includes a read-only consistency auditor and [a clearly scoped summary](docs/local_rgb_baseline.md); it does not claim to reproduce those metrics or fuse them with depth.
