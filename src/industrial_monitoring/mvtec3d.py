@@ -21,11 +21,11 @@ class BenchmarkPair:
 def scan_category(root: Path, category: str) -> list[BenchmarkPair]:
     """Verify pairs and masks; preserve official train/test semantics."""
     base = (root / category).resolve()
-    if not base.is_dir() or not (base / "train/good").is_dir() or not (base / "test").is_dir():
+    if not base.is_dir() or not (base / "train/good").is_dir() or not (base / "validation/good").is_dir() or not (base / "test").is_dir():
         raise ValueError("missing MVTec 3D-AD category layout")
     pairs: list[BenchmarkPair] = []
-    for split in ("train", "test"):
-        classes = [base / "train/good"] if split == "train" else sorted(p for p in (base / "test").iterdir() if p.is_dir())
+    for split in ("train", "validation", "test"):
+        classes = [base / split / "good"] if split != "test" else sorted(p for p in (base / "test").iterdir() if p.is_dir())
         for group in classes:
             rgb_files = sorted((group / "rgb").glob("*.png"))
             xyz_files = {p.stem: p for p in (group / "xyz").glob("*.tiff")}

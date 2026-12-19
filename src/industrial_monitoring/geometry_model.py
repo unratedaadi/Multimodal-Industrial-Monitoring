@@ -46,3 +46,30 @@ class ReferenceDepthModel:
         with np.load(path, allow_pickle=False) as data:
             return cls(data["reference"], float(data["meters_per_unit"]), str(data["product_type"]),
                        int(data["median_filter_size"]), float(data["quantile"]))
+
+
+def fit_xyz_reference(paths: list[Path], product_type: str, *, max_samples: int = 32,
+                      median_filter_size: int = 3, quantile: float = .95) -> ReferenceDepthModel:
+    """Fit a bounded-memory Z reference from normal, aligned XYZ TIFF scans."""
+    from .mvtec3d import xyz_to_depth
+    if not paths or max_samples < 1:
+        raise ValueError("normal XYZ paths and positive max_samples required")
+    chosen = paths[:max_samples]
+    arrays = [xyz_to_depth(path) for path in chosen]
+    if len({array.shape for array in arrays}) != 1:
+        raise ValueError("XYZ shapes differ")
+    stack = np.stack(arrays)
+    if not np.isfinite(stack).any():
+        raise ValueError("normal XYZ scans contain no valid Z")
+    with np.errstate(all="ignore"):
+        reference = np.nanmedian(stack, axis=0).astype(np.float32)
+    reference[~np.isfinite(reference)] = 0
+    return ReferenceDepthModel(reference, 1.0, product_type, median_filter_size, quantile)
+
+
+def predict_xyz(model: ReferenceDepthModel, path: Path) -> tuple[float, np.ndarray]:
+    """Evaluate an XYZ scan against a fitted reference."""
+    from .mvtec3d import xyz_to_depth
+    from .geometry import depth_residual, geometry_score
+    anomaly = depth_residual(xyz_to_depth(path), model.reference, model.median_filter_size)
+    return geometry_score(anomaly, model.quantile), anomaly
