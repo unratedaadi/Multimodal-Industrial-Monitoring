@@ -1,0 +1,10 @@
+seed: 42
+split_group: batch_id
+validation_fraction: 0.2
+test_fraction: 0.2
+geometry:
+  median_filter_size: 3
+  residual_quantile: 0.95
+fusion:
+  rgb_weight: 0.5
+  depth_weight: 0.5

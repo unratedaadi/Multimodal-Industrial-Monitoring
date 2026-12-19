@@ -1,0 +1,15 @@
+[project]
+name = "multimodal-industrial-monitoring"
+version = "0.1.0"
+requires-python = ">=3.11,<3.12"
+dependencies = ["numpy>=2,<3", "scipy>=1.14,<2", "scikit-learn>=1.6,<2", "pillow>=11,<13", "pyyaml>=6,<7", "open3d>=0.19,<0.20", "fastapi>=0.115,<1", "uvicorn>=0.30,<1", "sqlalchemy>=2,<3", "python-multipart>=0.0.9,<1"]
+[dependency-groups]
+dev = ["pytest>=8,<10", "httpx2>=2,<3"]
+rgb = ["anomalib==2.7.0", "torch==2.13.0", "torchvision==0.28.0"]
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+[tool.hatch.build.targets.wheel]
+packages = ["src/industrial_monitoring"]
+[tool.pytest.ini_options]
+pythonpath = ["src", "."]
