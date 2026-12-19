@@ -42,3 +42,7 @@ uv run --locked python scripts/fit_geometry.py models/geometry/reference.npz dat
 Run `scripts/inspect_pair.py --help` for paired inference arguments. It requires an existing trained PatchCore checkpoint, its training configuration, a fitted geometry reference, and positive score scales derived from validation data. It writes separate RGB/depth heatmaps and a JSON result. The existing DefectVision Pro PatchCore training pipeline is the candidate source for the checkpoint; no trained checkpoint ships here. Anomalib 2.7.0 also provides an EfficientAd model, but its training and inference integration is still pending.
 
 Depth inputs must be spatially registered, in a shared coordinate frame and unit, and match the reference product type and pose. This prototype does not establish that any real factory pair meets those conditions.
+
+## Public paired benchmark
+
+The project can validate an extracted MVTec 3D-AD category with `scripts/validate_mvtec3d.py`. See [benchmark data status](docs/benchmark_data_status.md) for acquisition, license, storage and checkpoint-version details. The dataset itself is not included in Git.
