@@ -27,6 +27,8 @@ The evaluator compares RGB PatchCore, a normal XYZ reference, late score fusion,
 
 MVTec has no factory batch IDs. Its official test split cannot support group-held-out factory claims. Dataset images, model weights, and prediction maps are ignored by Git.
 
+The first completed public run is the [Cable Gland experiment](docs/mvtec3d_cable_gland_experiment.md). On its 108 held-out test pairs, RGB PatchCore reached official AU-PRO 0.801 at FPR 0.3; the two fusion baselines did not improve on RGB. The report records the dataset and checkpoint hashes, both image AUROC definitions, and limitations.
+
 ## Factory event protocol
 
 The private JSONL manifest has one event per line with `event_id`, `product_id`, `batch_id`, timezone-aware `timestamp`, `rgb_path`, `depth_path`, and integer `label` (0 normal, 1 defective). Defective events require `mask_path`. Media paths are relative to a private data root. RGB and depth must represent the same verified production event. The evaluation code can create group-held-out splits by batch ID. No permissioned paired factory data is available yet, so no factory performance claim is made.
@@ -41,6 +43,6 @@ For precomputed model scores from verified paired events, use `uv run --locked p
 
 ## Remaining acceptance work
 
-Measured public benchmark performance and verified checkpoint inference; independently verified EfficientAD; permissioned factory RGB/XYZ pairs, masks, and batch IDs; group-held-out factory experiments; sensor models and event association; production database, deployment, security, and operations work; edge benchmarks on target hardware; manuscript and presentation. Factory claims and deployment readiness depend on those later steps.
+Broader public category experiments and a stronger registered geometry model; independently verified EfficientAD; permissioned factory RGB/XYZ pairs, masks, and batch IDs; group-held-out factory experiments; sensor models and event association; production database, deployment, security, and operations work; edge benchmarks on target hardware; manuscript and presentation. Factory claims and deployment readiness depend on those later steps.
 
 The separate local PatchCore/EfficientAD project has saved KolektorSDD reports and checkpoints. This repository includes [a read-only audit](docs/local_rgb_baseline.md) but does not claim to reproduce those metrics or fuse them with depth.

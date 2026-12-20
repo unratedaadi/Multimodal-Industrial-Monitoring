@@ -1,0 +1,79 @@
+{
+  "dataset": "MVTec 3D-AD",
+  "category": "cable_gland",
+  "split": "official train/validation/test",
+  "sample_counts": {
+    "train": 223,
+    "validation": 23,
+    "test": 108
+  },
+  "checkpoint_sha256": "374fb4503f2fad41b8596383d115851deaee0499f784bd1dd33174a5f1b8b548",
+  "config_sha256": "f19d681c7948f30e1c89f4733761285e88833c8f6a07fbdf6dd8bad3be6bd2b5",
+  "reference_train_samples": 32,
+  "calibration_image_scales": [
+    17.93594310760498,
+    0.014286981709301472,
+    0.6246173918514792
+  ],
+  "calibration_map_scales": [
+    12.579712867736816,
+    0.023883521556854248,
+    0.6060892343521118
+  ],
+  "metrics": {
+    "rgb": {
+      "n": 108,
+      "auroc": 0.6951286261631089,
+      "precision": 1.0,
+      "recall": 0.022988505747126436,
+      "f1": 0.0449438202247191,
+      "threshold": 1.0
+    },
+    "depth": {
+      "n": 108,
+      "auroc": 0.5500821018062397,
+      "precision": 1.0,
+      "recall": 0.011494252873563218,
+      "f1": 0.022727272727272728,
+      "threshold": 1.0
+    },
+    "late_fusion": {
+      "n": 108,
+      "auroc": 0.6343732895457034,
+      "precision": 1.0,
+      "recall": 0.022988505747126436,
+      "f1": 0.0449438202247191,
+      "threshold": 0.8962184756639873
+    },
+    "early_fusion": {
+      "n": 108,
+      "auroc": 0.6852764094143404,
+      "precision": 0.8,
+      "recall": 0.04597701149425287,
+      "f1": 0.08695652173913043,
+      "threshold": 1.0
+    }
+  },
+  "note": "Image-score metrics and MVTec official map-based metrics use different scoring functions.",
+  "dataset_archive_sha256": "63728f5ab3b37feaa03a796eefd44e572afe74e49b28e8fc3b19ec98838aeaed",
+  "official_evaluator_version": "2.0",
+  "official_metrics": {
+    "rgb": {
+      "au_pro": 0.8010616000176656,
+      "au_roc": 0.6891078270388614
+    },
+    "depth": {
+      "au_pro": 0.5823550470633947,
+      "au_roc": 0.5073891625615763
+    },
+    "late_fusion": {
+      "au_pro": 0.7649201806443459,
+      "au_roc": 0.5670498084291188
+    },
+    "early_fusion": {
+      "au_pro": 0.5531827215287277,
+      "au_roc": 0.5938697318007663
+    }
+  },
+  "official_pro_integration_limit": 0.3
+}
