@@ -4,7 +4,7 @@
 
 The official MVTec 3D-AD Cable Gland category was downloaded after the user authorized the required noncommercial acknowledgment. Archive SHA-256: `63728f5ab3b37feaa03a796eefd44e572afe74e49b28e8fc3b19ec98838aeaed`. It contains 331 aligned RGB/XYZ samples and masks for anomalous test samples. Local validation passed. Its CC BY-NC-SA 4.0 terms apply; data and trained weights are ignored by Git.
 
-The category, archive, checkpoint, and generated maps live under `~/ResearchData/MultimodalIndustrialMonitoring/MVTec3DAD`. Both project checkouts contain ignored symlinks at `data/raw/mvtec3d/cable_gland`, `models/mvtec3d/cable_gland`, and `outputs/mvtec3d/cable_gland`. The first public experiment, including MVTec's official localization metrics, is in [the Cable Gland report](mvtec3d_cable_gland_experiment.md). The public dataset has no factory batch identifiers and cannot establish group-held-out factory performance.
+The category, archive, checkpoint, generated maps, and MVTec evaluation code live under `~/ResearchData/MultimodalIndustrialMonitoring/MVTec3DAD`. Both project checkouts contain ignored symlinks at `data/raw/mvtec3d/cable_gland`, `models/mvtec3d/cable_gland`, and `outputs/mvtec3d/cable_gland`. The first public experiment, including MVTec's official localization metrics, is in [the Cable Gland report](mvtec3d_cable_gland_experiment.md). The public dataset has no factory batch identifiers and cannot establish group-held-out factory performance.
 
 ## Local RGB assets
 
