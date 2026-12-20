@@ -1,8 +1,4 @@
-"""RGB inference adapter for calibrated Anomalib PatchCore artifacts.
-
-The checkpoint must be produced by the audited DefectVision Pro training pipeline.
-No training or benchmark result is implied by this adapter.
-"""
+"""Train and run Anomalib 2.7 PatchCore checkpoints on RGB images."""
 from __future__ import annotations
 from pathlib import Path
 import numpy as np
