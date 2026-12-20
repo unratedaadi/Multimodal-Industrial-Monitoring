@@ -29,6 +29,8 @@ MVTec has no factory batch IDs. Its official test split cannot support group-hel
 
 The first completed public run is the [Cable Gland experiment](docs/mvtec3d_cable_gland_experiment.md). On its 108 held-out test pairs, RGB PatchCore reached official AU-PRO 0.801 at FPR 0.3; the two fusion baselines did not improve on RGB. The report records the dataset and checkpoint hashes, both image AUROC definitions, and limitations.
 
+A second frozen run on [Cookie](docs/mvtec3d_cookie_experiment.md) validated 363 pairs. Late fusion improved image-score AUROC there, but RGB still led official localization AU-PRO. Together, these two categories do not establish a consistent fusion gain.
+
 ## Factory event protocol
 
 The private JSONL manifest has one event per line with `event_id`, `product_id`, `batch_id`, timezone-aware `timestamp`, `rgb_path`, `depth_path`, and integer `label` (0 normal, 1 defective). Defective events require `mask_path`. Media paths are relative to a private data root. RGB and depth must represent the same verified production event. The evaluation code can create group-held-out splits by batch ID. No permissioned paired factory data is available yet, so no factory performance claim is made.
