@@ -1,6 +1,6 @@
 # Local RGB benchmark audit
 
-A separate local DefectVision research project contains saved KolektorSDD fold-0 reports and Anomalib 1.2.0 checkpoints. The read-only `scripts/audit_legacy_rgb.py` checked report/config/model/category linkage, checkpoint presence, and test counts. It **did not rerun inference** or independently validate the metrics.
+A separate local DefectVision research project contains saved KolektorSDD fold-0 reports and Anomalib 1.2.0 checkpoints. The read-only `code/scripts/audit_legacy_rgb.py` checked report/config/model/category linkage, checkpoint presence, and test counts. It **did not rerun inference** or independently validate the metrics.
 
 | Saved report | Input size | Test normal / defect | Image AUROC | Pixel AUROC | AUPRO ≤ 0.3 FPR |
 | --- | ---: | ---: | ---: | ---: | ---: |

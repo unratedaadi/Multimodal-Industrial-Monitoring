@@ -6,7 +6,7 @@ The official MVTec 3D-AD Cable Gland category was downloaded after the user auth
 
 The Cookie category was subsequently downloaded from the same official source (archive SHA-256 `43ba4677564df2544dd822e0c21b013faf795d4fc33ba8f9e19071ed712e047a`). Its 363 pairs and masks passed local validation. The frozen comparison and official localization results are in [the Cookie report](mvtec3d_cookie_experiment.md).
 
-The category, archive, checkpoint, generated maps, and MVTec evaluation code live under `~/ResearchData/MultimodalIndustrialMonitoring/MVTec3DAD`. Both project checkouts contain ignored symlinks at `data/raw/mvtec3d/cable_gland`, `models/mvtec3d/cable_gland`, and `outputs/mvtec3d/cable_gland`. The first public experiment, including MVTec's official localization metrics, is in [the Cable Gland report](mvtec3d_cable_gland_experiment.md). The public dataset has no factory batch identifiers and cannot establish group-held-out factory performance.
+The category, archive, checkpoint, generated maps, and MVTec evaluation code live under `~/ResearchData/MultimodalIndustrialMonitoring/MVTec3DAD`. Both project checkouts contain ignored symlinks at `research/data/raw/mvtec3d/cable_gland`, `research/models/mvtec3d/cable_gland`, and `research/outputs/mvtec3d/cable_gland`. The first public experiment, including MVTec's official localization metrics, is in [the Cable Gland report](mvtec3d_cable_gland_experiment.md). The public dataset has no factory batch identifiers and cannot establish group-held-out factory performance.
 
 ## Local RGB assets
 
