@@ -1,0 +1,154 @@
+{
+  "n_test": 108,
+  "n_good": 21,
+  "n_defective": 87,
+  "bootstrap": {
+    "type": "stratified image resampling",
+    "repeats": 2000,
+    "seed": 42
+  },
+  "methods": {
+    "rgb": {
+      "image_auroc": 0.6951286261631089,
+      "bootstrap_95_percentile_interval": [
+        0.5692118226600986,
+        0.8089764641488778
+      ]
+    },
+    "depth": {
+      "image_auroc": 0.5500821018062397,
+      "bootstrap_95_percentile_interval": [
+        0.41975916803503016,
+        0.6748768472906403
+      ]
+    },
+    "late_fusion": {
+      "image_auroc": 0.6343732895457034,
+      "bootstrap_95_percentile_interval": [
+        0.50519978106185,
+        0.7520525451559934
+      ]
+    },
+    "early_fusion": {
+      "image_auroc": 0.6852764094143404,
+      "bootstrap_95_percentile_interval": [
+        0.5391351943076081,
+        0.8188286808976464
+      ]
+    },
+    "robust_z": {
+      "image_auroc": 0.3366174055829228,
+      "bootstrap_95_percentile_interval": [
+        0.23097974822112757,
+        0.44882320744389714
+      ]
+    }
+  },
+  "paired_image_auroc_differences": {
+    "late_fusion_minus_rgb": {
+      "estimate": -0.06075533661740551,
+      "bootstrap_95_percentile_interval": [
+        -0.15380405035577438,
+        0.02791461412151075
+      ]
+    },
+    "robust_z_minus_depth": {
+      "estimate": -0.21346469622331693,
+      "bootstrap_95_percentile_interval": [
+        -0.3048713738368911,
+        -0.11821291735084853
+      ]
+    }
+  },
+  "defect_recall_at_normal_validation_threshold": {
+    "bent": {
+      "rgb": {
+        "n": 21,
+        "recall": 0.0
+      },
+      "depth": {
+        "n": 21,
+        "recall": 0.0
+      },
+      "late_fusion": {
+        "n": 21,
+        "recall": 0.0
+      },
+      "early_fusion": {
+        "n": 21,
+        "recall": 0.047619047619047616
+      },
+      "robust_z": {
+        "n": 21,
+        "recall": 0.0
+      }
+    },
+    "cut": {
+      "rgb": {
+        "n": 22,
+        "recall": 0.09090909090909091
+      },
+      "depth": {
+        "n": 22,
+        "recall": 0.0
+      },
+      "late_fusion": {
+        "n": 22,
+        "recall": 0.0
+      },
+      "early_fusion": {
+        "n": 22,
+        "recall": 0.09090909090909091
+      },
+      "robust_z": {
+        "n": 22,
+        "recall": 0.0
+      }
+    },
+    "hole": {
+      "rgb": {
+        "n": 22,
+        "recall": 0.0
+      },
+      "depth": {
+        "n": 22,
+        "recall": 0.045454545454545456
+      },
+      "late_fusion": {
+        "n": 22,
+        "recall": 0.09090909090909091
+      },
+      "early_fusion": {
+        "n": 22,
+        "recall": 0.0
+      },
+      "robust_z": {
+        "n": 22,
+        "recall": 0.045454545454545456
+      }
+    },
+    "thread": {
+      "rgb": {
+        "n": 22,
+        "recall": 0.0
+      },
+      "depth": {
+        "n": 22,
+        "recall": 0.0
+      },
+      "late_fusion": {
+        "n": 22,
+        "recall": 0.0
+      },
+      "early_fusion": {
+        "n": 22,
+        "recall": 0.045454545454545456
+      },
+      "robust_z": {
+        "n": 22,
+        "recall": 0.0
+      }
+    }
+  },
+  "note": "Intervals describe test sample variability, not uncertainty across factories or acquisition days. Methods were fixed before this analysis."
+}

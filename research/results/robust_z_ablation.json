@@ -1,0 +1,48 @@
+{
+  "method": "robust per-pixel Z median/MAD reference",
+  "source_sha256": "4fb41a99102eb33f3cdc34fe9c378d7d2b0062b116320d5261b18bdd07e3b665",
+  "reference_train_samples": 32,
+  "test_use": "exploratory ablation on previously evaluated categories; no tuning on these results",
+  "categories": {
+    "cable_gland": {
+      "counts": {
+        "train": 223,
+        "validation": 23,
+        "test": 108
+      },
+      "reference_train_samples": 32,
+      "mad_floor": 0.0003832578659057617,
+      "validation_threshold": 2.7146814918518065,
+      "image_metrics": {
+        "n": 108,
+        "auroc": 0.3366174055829228,
+        "precision": 1.0,
+        "recall": 0.011494252873563218,
+        "f1": 0.022727272727272728,
+        "threshold": 2.7146814918518065
+      },
+      "official_map_max_auroc": 0.4997263273125342,
+      "official_au_pro_at_fpr_0_3": 0.4054724162686068
+    },
+    "cookie": {
+      "counts": {
+        "train": 210,
+        "validation": 22,
+        "test": 131
+      },
+      "reference_train_samples": 32,
+      "mad_floor": 0.00021523237228393555,
+      "validation_threshold": 4.991429939270019,
+      "image_metrics": {
+        "n": 131,
+        "auroc": 0.8120665742024965,
+        "precision": 0.9473684210526315,
+        "recall": 0.34951456310679613,
+        "f1": 0.5106382978723404,
+        "threshold": 4.991429939270019
+      },
+      "official_map_max_auroc": 0.5946601941747572,
+      "official_au_pro_at_fpr_0_3": 0.4590805030710268
+    }
+  }
+}

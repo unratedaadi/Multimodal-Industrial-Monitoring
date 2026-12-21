@@ -32,6 +32,8 @@ The first completed public run is the [Cable Gland experiment](research/docs/mvt
 
 A second frozen run on [Cookie](research/docs/mvtec3d_cookie_experiment.md) validated 363 pairs. Late fusion improved image-score AUROC there, but RGB still led official localization AU-PRO. Together, these two categories do not establish a consistent fusion gain.
 
+An [exploratory robust-Z ablation](research/docs/robust_z_ablation.md) compared a per-pixel median/MAD depth reference with the original Z residual on those same categories. It improved Cookie image ranking but reduced localization AU-PRO on both categories. The report includes stratified bootstrap intervals and defect-type failures; confirmatory method selection requires an untouched category.
+
 ## Factory event protocol
 
 The private JSONL manifest has one event per line with `event_id`, `product_id`, `batch_id`, timezone-aware `timestamp`, `rgb_path`, `depth_path`, and integer `label` (0 normal, 1 defective). Defective events require `mask_path`. Media paths are relative to a private data root. RGB and depth must represent the same verified production event. The evaluation code can create group-held-out splits by batch ID. No permissioned paired factory data is available yet, so no factory performance claim is made.
